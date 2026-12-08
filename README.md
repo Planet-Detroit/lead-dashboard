@@ -40,7 +40,7 @@ This dashboard visualizes data from Michigan's Department of Environment, Great 
   - Population served
   - Known lead lines, GPCL (Galvanized Previously Connected to Lead), and unknown materials
   - Lines replaced and replacement progress
-  - **Regulatory compliance status** (Compliant ≥20%, Not in compliance <20%)
+  - **Regulatory compliance status** (Compliant ≥25%, Not in compliance <25%)
   - Lead action level exceedance history
 
 ### 📋 Rankings
@@ -246,7 +246,7 @@ This project is maintained by Planet Detroit. For questions, suggestions, or dat
 
 ### November 2024
 * ✅ Added system search and rankings functionality
-* ✅ Implemented compliance-based progress categories (≥20% compliant / <20% not in compliance)
+* ✅ Implemented compliance-based progress categories (≥25% compliant / <25% not in compliance)
 * ✅ Added LCR exceedance filtering (systems exceeding lead action level since 2018 revision)
 * ✅ Enhanced data processing to use calculated replacement percentages
 * ✅ Added partner logos and branding

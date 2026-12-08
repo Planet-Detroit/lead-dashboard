@@ -3,6 +3,14 @@
 Plain-language log of significant changes to the dashboard. Newest first.
 (Every individual change is also recorded in the git commit history.)
 
+## December 8, 2026
+
+**Compliance threshold wording fixed to 25%** (requested by Elin Betanzo)
+- The expanded-row sentence on the Search Systems page said "below the 20%
+  replacement requirement" while the status badges and legend already said
+  25%. The sentence, the tick mark on the progress bar, and the README now
+  all use 25%. Status badges and colors are unchanged.
+
 ## November 12, 2026
 
 **Search Systems redesign (Nina's requests, built with Claude Code)**

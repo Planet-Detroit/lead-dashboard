@@ -793,7 +793,7 @@
 .expand-progress-fill--mid  { background: #ea580c; }
 .expand-progress-fill--low  { background: #dc2626; }
 
-/* Vertical tick mark at the compliance threshold (default: 20%) */
+/* Vertical tick mark at the compliance threshold (default: 25%) */
 .expand-progress-threshold {
   position: absolute;
   top: -4px;
@@ -804,9 +804,9 @@
   transform: translateX(-50%);
 }
 
-/* "20%" label below the tick mark */
+/* "25%" label below the tick mark */
 .expand-progress-threshold::after {
-  content: '20%';
+  content: '25%';
   position: absolute;
   top: 20px;
   left: 50%;

@@ -143,7 +143,7 @@ const PAGE_SIZE_OPTIONS = [25, 50, 100];
  * Used by the progress bar tick mark and the narrative sentences.
  * Update this value if the regulatory threshold changes.
  */
-const COMPLIANCE_THRESHOLD = 20;
+export const COMPLIANCE_THRESHOLD = 25;
 
 // =============================================================================
 // HELPER FUNCTIONS
