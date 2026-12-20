@@ -3,6 +3,24 @@
 Plain-language log of significant changes to the dashboard. Newest first.
 (Every individual change is also recorded in the git commit history.)
 
+## December 20, 2026
+
+**Compliance headline recalculated against systems that must replace lines**
+(method recommended by Elin Betanzo)
+- The yellow summary under "Compliance Status Breakdown" on the Overview
+  page used to divide by all 1,383 water systems, including the 863 with
+  no lead lines and the 11 wholesale-only systems, which have no
+  replacement requirement. It read "28% of systems (382) are below the
+  25% replacement requirement or have incomplete inventories."
+- It now removes those 874 systems from the baseline and reports
+  non-compliant systems alone: "62% of water systems that must replace
+  lead service lines (314 of 509) are below the 25% average replacement
+  requirement." The 68 systems without a complete inventory are stated
+  separately instead of being counted as non-compliant.
+- The Population toggle uses the same method (about 64%: 3.4 million of
+  5.3 million residents). Bars and tooltips are unchanged; the footnote
+  explains the denominator.
+
 ## December 8, 2026
 
 **Compliance threshold wording fixed to 25%** (requested by Elin Betanzo)

@@ -136,11 +136,24 @@ function ComplianceStatusChart({ data = waterSystemsData }) {
   // Largest value drives the x-axis domain
   const maxValue = Math.max(...chartData.map((d) => d.value));
 
-  // How many systems are in the two most urgent categories
-  const notCompliantCount  = chartData.find((d) => d.status === 'Not compliant')?.value ?? 0;
-  const incompleteCount    = chartData.find((d) => d.status === 'Inventory not received or incomplete')?.value ?? 0;
-  const urgentCount        = notCompliantCount + incompleteCount;
-  const urgentPct          = total > 0 ? Math.round((urgentCount / total) * 100) : 0;
+  // Headline statistic (method recommended by Elin Betanzo, Safe Water
+  // Engineering, Nov/Dec 2026): systems with no lead lines and wholesale-only
+  // systems have no replacement requirement, so they are removed from the
+  // baseline. Of the systems that must replace lines, how many are below the
+  // 25% average replacement requirement? Incomplete-inventory systems stay in
+  // the baseline (they may have lead lines) but are reported separately rather
+  // than counted as non-compliant.
+  const valueFor = (status) => chartData.find((d) => d.status === status)?.value ?? 0;
+  const notCompliantCount  = valueFor('Not compliant');
+  const incompleteCount    = valueFor('Inventory not received or incomplete');
+  const noRequirementCount = valueFor('No lead lines') + valueFor('No service lines; wholesale only');
+  const requiredTotal      = total - noRequirementCount;
+  const notCompliantPct    = requiredTotal > 0 ? Math.round((notCompliantCount / requiredTotal) * 100) : 0;
+
+  // Compact number for population mode: 3,401,777 -> "3.4 million"
+  const fmtPeople = (n) => n >= 1_000_000
+    ? `${(n / 1_000_000).toFixed(1)} million`
+    : n.toLocaleString();
 
   return (
     <div className="chart-card">
@@ -228,13 +241,17 @@ function ComplianceStatusChart({ data = waterSystemsData }) {
       <div className="insight-box yellow">
         {metric === 'systems' ? (
           <>
-            <strong>{urgentPct}% of systems</strong> ({urgentCount.toLocaleString()}) are
-            below the 25% replacement requirement or have incomplete inventories.
+            <strong>{notCompliantPct}% of water systems that must replace lead service lines</strong>{' '}
+            ({notCompliantCount.toLocaleString()} of {requiredTotal.toLocaleString()}) are below the
+            25% average replacement requirement. Another {incompleteCount.toLocaleString()} have not
+            submitted a complete inventory.
           </>
         ) : (
           <>
-            <strong>{urgentPct}% of the population served</strong> ({urgentCount.toLocaleString()} residents)
-            are supplied by systems below the 25% replacement requirement or with incomplete inventories.
+            <strong>{notCompliantPct}% of residents served by systems that must replace lead service lines</strong>{' '}
+            ({fmtPeople(notCompliantCount)} of {fmtPeople(requiredTotal)}) get water from a system below the
+            25% average replacement requirement. Another {incompleteCount.toLocaleString()} residents are served
+            by systems that have not submitted a complete inventory.
           </>
         )}
       </div>
@@ -242,6 +259,8 @@ function ComplianceStatusChart({ data = waterSystemsData }) {
       {/* Data note */}
       <p style={{ fontSize: '0.72rem', color: '#9ca3af', margin: '0.5rem 0 0', lineHeight: 1.4 }}>
         Compliance threshold: ≥25% of service lines replaced (2021–2025).
+        The headline percentage excludes systems with no lead lines and wholesale-only systems,
+        which have no replacement requirement. Bar tooltips show each category's share of all systems.
         Data source: Michigan EGLE CDSMI and Lead Service Line Replacement Reports.
       </p>
 
